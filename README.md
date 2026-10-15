@@ -1,6 +1,8 @@
 # Habitica Utility Scripts 🛡️
 
-Este repositorio contiene una colección de scripts útiles para automatizar y mejorar tu experiencia en [Habitica](https://habitica.com/). Estos scripts están diseñados para ser ejecutados en **Google Apps Script**, lo que permite que se ejecuten automáticamente en la nube sin necesidad de tener tu ordenador encendido.
+Este repositorio contiene una colección de scripts útiles para automatizar y mejorar tu experiencia en [Habitica](https://habitica.com/).
+
+La **mayoría** están diseñados para ejecutarse en **Google Apps Script**, lo que permite que corran en la nube sin necesidad de tener tu ordenador encendido. La única excepción es el nº 7, que **no es un script de Apps Script**: es un `.mjs` para un **runner de Node propio** (self-hosted) y no funcionará si lo pegas en el editor de Google.
 
 ## 🚀 Scripts Incluidos
 
@@ -37,9 +39,25 @@ Importa en Habitica las tareas abiertas de un proyecto de **Asana** que tengan f
 - Evita duplicados guardando el GID de Asana en las notas de Habitica
 - Configura `ASANA_HABITICA_USER_ID`, `ASANA_HABITICA_API_TOKEN`, `ASANA_PERSONAL_ACCESS_TOKEN` y `ASANA_PROJECT_ID` al inicio del archivo
 - El tag debe existir previamente en Habitica; configura un activador periódico en Apps Script para importar tareas nuevas
+
+## 🖥️ Para sistemas propios (no Google Apps Script)
+
+El script de esta sección **no se pega en Apps Script**. Necesita un *runner* propio de Node 20+ que lo ejecute como módulo ES (`.mjs`) e inyecte las credenciales por variables de entorno. Si no tienes una plataforma así, usa el nº 6.
+
+### 7. Sync Asana to Habitica para runner propio (`sync-asana-to-habitica.mjs`) - NUEVO
+Misma idea que el script 6, pero para ejecutarse en un panel/runner propio de Node (self-hosted) en lugar de Apps Script.
+- Requiere **Node 20+** y lanzarse como módulo ES. No hay activadores: la programación la define tu runner (intervalo o cron).
+- No usa ninguna utilidad de Google: solo `fetch`, `console` y `process.env`.
+- La configuración **no** va en constantes dentro del archivo sino en variables de entorno: obligatorias `ASANA_TOKEN`, `ASANA_PROJECT_ID`, `HABITICA_USER_ID` y `HABITICA_API_TOKEN`; opcionales `HABITICA_TAG_NAME`, `HABITICA_DIFFICULTY`, `HABITICA_TIMEZONE`, `SYNC_DRY_RUN` y `HABITICA_REQUEST_DELAY_MS`.
+- **Corrige el bug de la fecha corrida**: la fecha de Asana (`YYYY-MM-DD`) se envía como la **medianoche local** de `HABITICA_TIMEZONE`, no como medianoche UTC. Así una tarea "para mañana" ya no aparece como "Hoy" en zonas detrás de UTC.
+- `SYNC_DRY_RUN=true` informa lo que haría sin crear nada en Habitica (recomendado para la primera prueba).
+- Termina con código de salida 1 si algo falla, para que el runner registre la ejecución como error.
+
 ---
 
 ## 🛠️ Cómo Usarlos
+
+> Esta guía aplica a los scripts de **Google Apps Script** (nº 1 al 6). El script nº 7 (`.mjs`) va por otro camino: se ejecuta en un runner de Node propio con las variables de entorno descritas más arriba.
 
 Para usar estos scripts, sigue estos pasos:
 
