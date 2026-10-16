@@ -53,11 +53,18 @@ Misma idea que el script 6, pero para ejecutarse en un panel/runner propio de No
 - `SYNC_DRY_RUN=true` informa lo que haría sin crear nada en Habitica (recomendado para la primera prueba).
 - Termina con código de salida 1 si algo falla, para que el runner registre la ejecución como error.
 
+### 8. Auto-Join Quest para runner propio (`auto-join-quest.mjs`) - NUEVO
+Lo mismo que el script 1, pero para un runner propio de Node.
+- Acepta la misión pendiente de tu Party cuando te invitan, y no hace nada si no hay party, no hay misión, la misión ya empezó o ya estás dentro.
+- **Corrige dos fallos del original de Apps Script**: aceptaba la misión con `GET` (esa ruta solo existe con `POST`, así que respondía 404) y leía el cuerpo con `JSON.parse(response)` en vez de `response.getContentText()`. Como no comprobaba la respuesta, fallaba en silencio: en la práctica nunca aceptó nada.
+- Variables de entorno: `HABITICA_USER_ID` y `HABITICA_API_TOKEN` (opcional `SYNC_DRY_RUN`).
+- Recomendado programarlo cada 15 o 30 minutos.
+
 ---
 
 ## 🛠️ Cómo Usarlos
 
-> Esta guía aplica a los scripts de **Google Apps Script** (nº 1 al 6). El script nº 7 (`.mjs`) va por otro camino: se ejecuta en un runner de Node propio con las variables de entorno descritas más arriba.
+> Esta guía aplica a los scripts de **Google Apps Script** (nº 1 al 6). Los scripts nº 7 y 8 (`.mjs`) van por otro camino: se ejecutan en un runner de Node propio con las variables de entorno descritas más arriba.
 
 Para usar estos scripts, sigue estos pasos:
 
