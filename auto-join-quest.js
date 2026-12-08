@@ -1,7 +1,9 @@
-function autoJoinQuest() {
-  const HABITICA_USER_ID = 'TU_HABITICA_USER_ID';
-  const HABITICA_API_TOKEN = 'TU_API_TOKEN';
+// --- CONFIGURACIÓN ---
+const HABITICA_USER_ID = 'TU_HABITICA_USER_ID';
+const HABITICA_API_TOKEN = 'TU_API_TOKEN';
+// ---------------------
 
+function autoJoinQuest() {
   const headers = {
     'x-api-user': HABITICA_USER_ID,
     'x-api-key': HABITICA_API_TOKEN,
