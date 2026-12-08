@@ -90,9 +90,11 @@ function syncHabiticaToGoogleTasks() {
         due: dueDate.toISOString()
       };
 
-      if (task.notes) {
-        googleTask.notes = task.notes;
-      }
+      // Las notas siempre incluyen el ID de Habitica para que el script de
+      // completados pueda emparejar con seguridad. Si la tarea tenía notas
+      // propias, van antes.
+      const meta = "Habitica ID: " + task.id;
+      googleTask.notes = task.notes ? task.notes + "\n\n" + meta : meta;
 
       Tasks.Tasks.insert(googleTask, GOOGLE_TASKS_LIST_ID);
       createdCount++;
